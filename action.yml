@@ -1,0 +1,39 @@
+name: 'Git Branch Checks'
+description: >
+  Replicate classic branch protection rules as a GitHub Action.
+  Configuration lives transparently in workflow YAML instead of scattered GitHub settings toggles.
+
+branding:
+  icon: git-branch
+  color: purple
+
+inputs:
+  allow_merge_commits:
+    description: >
+      When set to false, the action fails if the PR branch contains any merge commits
+      that are not already present in the merge base with the target branch.
+    required: false
+    default: 'true'
+
+  ensure_up_to_date:
+    description: >
+      When set to true, the action fails if the PR branch is behind the target branch
+      (i.e., the target branch has commits not yet merged into the PR branch).
+    required: false
+    default: 'false'
+
+  token:
+    description: 'GitHub token used to authenticate API requests.'
+    required: false
+    default: ${{ github.token }}
+
+outputs:
+  merge_commits:
+    description: 'Newline-separated list of merge commit SHAs found in the PR branch (empty if none).'
+
+  is_up_to_date:
+    description: 'Whether the PR branch is up to date with the target branch ("true" or "false").'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
